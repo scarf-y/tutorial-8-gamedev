@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/rat.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/kenney_platformerpack/PNG/Enemies/mouse.png" id="2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_frictionless"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="3"]
+radius = 16.0
+
+[node name="Rat" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_frictionless")
+gravity_scale = 1.0
+lock_rotation = true
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("3")
